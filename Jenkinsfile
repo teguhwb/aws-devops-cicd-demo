@@ -27,16 +27,16 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                withSonarQubeEnv('SonarQube-Server') {
-                    sh '''
-                        mvn sonar:sonar \
-                        -Dsonar.projectKey=aws-devops-cicd-demo \
-                        -Dsonar.projectName=AWS-DevOps-CI-CD
-                    '''
-                }
-            }
+    steps {
+        withSonarQubeEnv('SonarQube-Server') {
+            sh '''
+                mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.1.0.4751:sonar \
+                -Dsonar.projectKey=aws-devops-cicd-demo \
+                -Dsonar.projectName=AWS-DevOps-CI-CD
+            '''
         }
+    }
+}
     }
 
     post {
