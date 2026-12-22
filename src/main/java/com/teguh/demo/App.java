@@ -9,7 +9,7 @@ import java.nio.charset.StandardCharsets;
 public class App {
 
     public static String getMessage() {
-        return "Hello from AWS DevOps CI/CD Pipeline!";
+        return "Hello from AWS DevOps CI/CD Pipeline!!";
     }
 
     public static void main(String[] args) throws IOException {
