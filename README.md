@@ -14,10 +14,6 @@ Jenkins orchestrates the CI/CD workflow, Maven handles application building and 
 
 GitHub → Jenkins → Maven → SonarQube → Docker Hub → Ansible → Kubernetes
 
-## Architecture Diagram
-
-![AWS DevOps CI/CD Architecture](docs/architecture.png)
-
 ## Project Screenshots
 
 ### 1. CI/CD Architecture
