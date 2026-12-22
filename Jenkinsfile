@@ -7,9 +7,11 @@ pipeline {
     }
 
     environment {
-        DOCKERHUB_REPO = 'aws-devops-cicd-demo'
-        KUBECONFIG = '/var/lib/jenkins/.kube/config'
-    }
+    DOCKERHUB_REPO = 'aws-devops-cicd-demo'
+    K8S_HOST = '172.31.37.205'
+    K8S_USER = 'ec2-user'
+    K8S_SSH_KEY = '/var/lib/jenkins/.ssh/k8s_deploy_key'
+}
 
     stages {
         stage('Checkout') {
@@ -70,7 +72,7 @@ pipeline {
             }
         }
 
-        stage('Deploy to Kubernetes') {
+                stage('Deploy to Kubernetes') {
             steps {
                 withCredentials([
                     usernamePassword(
@@ -80,7 +82,11 @@ pipeline {
                     )
                 ]) {
                     sh '''
-                        ansible-playbook -i localhost, ansible/deploy-app.yml \
+                        ansible-playbook \
+                        -i "${K8S_HOST}," \
+                        ansible/deploy-app.yml \
+                        -u "${K8S_USER}" \
+                        --private-key "${K8S_SSH_KEY}" \
                         -e "image=$DOCKERHUB_USERNAME/$DOCKERHUB_REPO:$BUILD_NUMBER"
                     '''
                 }

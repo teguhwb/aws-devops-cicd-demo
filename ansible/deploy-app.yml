@@ -1,25 +1,44 @@
+
 ---
-- name: Deploy Application to Kubernetes
-  hosts: localhost
-  connection: local
+- name: Deploy Application to Remote Kubernetes Server
+  hosts: all
+  become: true
   gather_facts: false
 
   tasks:
+    - name: Create temporary Kubernetes manifest directory
+      file:
+        path: /tmp/aws-devops-app
+        state: directory
+        mode: '0755'
+
+    - name: Copy Deployment manifest to Kubernetes Server
+      copy:
+        src: "{{ playbook_dir }}/../k8s/deployment.yaml"
+        dest: /tmp/aws-devops-app/deployment.yaml
+
+    - name: Copy Service manifest to Kubernetes Server
+      copy:
+        src: "{{ playbook_dir }}/../k8s/service.yaml"
+        dest: /tmp/aws-devops-app/service.yaml
+
     - name: Apply Kubernetes Deployment
-      command: kubectl apply -f {{ playbook_dir }}/../k8s/deployment.yaml
+      command: k3s kubectl apply -f /tmp/aws-devops-app/deployment.yaml
 
     - name: Apply Kubernetes Service
-      command: kubectl apply -f {{ playbook_dir }}/../k8s/service.yaml
+      command: k3s kubectl apply -f /tmp/aws-devops-app/service.yaml
 
     - name: Update Application Docker Image
-      command: kubectl set image deployment/aws-devops-app aws-devops-app={{ image }}
+      command: >
+        k3s kubectl set image
+        deployment/aws-devops-app
+        aws-devops-app={{ image }}
 
     - name: Wait for Deployment Rollout
-      command: kubectl rollout status deployment/aws-devops-app --timeout=180s
+      command: k3s kubectl rollout status deployment/aws-devops-app --timeout=180s
 
     - name: Verify Kubernetes Pods
-      command: kubectl get pods
-
+      command: k3s kubectl get pods
       register: pod_status
 
     - name: Display Pod Status
