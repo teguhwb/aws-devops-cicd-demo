@@ -25,6 +25,18 @@ pipeline {
                 sh 'mvn clean test'
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                withSonarQubeEnv('SonarQube-Server') {
+                    sh '''
+                        mvn sonar:sonar \
+                        -Dsonar.projectKey=aws-devops-cicd-demo \
+                        -Dsonar.projectName=AWS-DevOps-CI-CD
+                    '''
+                }
+            }
+        }
     }
 
     post {
