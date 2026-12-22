@@ -10,7 +10,7 @@ public class AppTest {
         App app = new App();
 
         assertEquals(
-            "Hello from AWS DevOps CI/CD Pipeline!",
+            "Hello from AWS DevOps CI/CD Pipeline!!",
             app.getMessage()
         );
     }
